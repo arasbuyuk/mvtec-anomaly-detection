@@ -5,9 +5,18 @@ Each item should return:
     label: 0 = good, 1 = defective
     mask:  float tensor [1, H, W], 1 where the defect is (all zeros for good images)
 """
+
+import torch
+from PIL import Image
+
+
 from pathlib import Path
 
 from torch.utils.data import Dataset
+from torchvision import transforms as T
+
+IMAGENET_MEAN = [0.485, 0.456, 0.406]
+IMAGENET_STD = [0.229, 0.224, 0.225]
 
 
 class MVTecDataset(Dataset):
@@ -17,6 +26,15 @@ class MVTecDataset(Dataset):
         self.split = split
         self.image_size = image_size
         self.samples = self._collect_samples()
+        self.image_transform = T.Compose([
+            T.Resize((image_size, image_size)),
+            T.ToTensor(),
+            T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+        ])
+        self.mask_transform = T.Compose([
+            T.Resize((image_size, image_size), interpolation=T.InterpolationMode.NEAREST),
+            T.ToTensor(),
+        ])
 
 
     def _collect_samples(self):
@@ -45,5 +63,15 @@ class MVTecDataset(Dataset):
         return len(self.samples)
 
     def __getitem__(self, idx: int):
-        raise NotImplementedError
+        img_path, label, mask_path = self.samples[idx]
+
+        image = Image.open(img_path).convert("RGB")
+        image = self.image_transform(image)
+
+        if mask_path is None:
+            mask = torch.zeros(1, self.image_size, self.image_size)
+        else:
+            mask = Image.open(mask_path).convert("L")
+            mask = (self.mask_transform(mask) > 0.5).float()
+        return image, label, mask
         

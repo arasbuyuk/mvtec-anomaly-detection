@@ -5,3 +5,4 @@ batch_size: 16
 epochs: 100
 lr: 1.0e-3
 seed: 42
+val_ratio: 0.1

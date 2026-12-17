@@ -1,0 +1,10 @@
+torch>=2.3
+torchvision>=0.18
+numpy
+scikit-learn      # roc_auc_score for evaluation
+pillow
+pyyaml
+tqdm
+matplotlib
+jupyter
+pytest

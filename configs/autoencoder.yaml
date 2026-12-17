@@ -1,0 +1,7 @@
+data_root: data/mvtec_ad
+category: bottle
+image_size: 256
+batch_size: 16
+epochs: 100
+lr: 1.0e-3
+seed: 42

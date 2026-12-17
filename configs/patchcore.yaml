@@ -1,0 +1,7 @@
+data_root: data/mvtec_ad
+category: bottle
+image_size: 256
+backbone: wide_resnet50_2
+layers: [layer2, layer3]
+coreset_ratio: 0.1
+seed: 42

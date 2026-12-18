@@ -23,6 +23,16 @@ Image-level and pixel-level AUROC on the MVTec AD test set.
 | ... | | | | |
 | **mean (15)** | – | – | – | – |
 
+### Autoencoder ablation (bottle)
+
+| Variant | Image AUROC | Pixel AUROC |
+|---|---|---|
+| AE, raw error map | 0.894 | 0.725 |
+| AE + Gaussian blur (σ=4) | 0.798 | 0.753 |
+
+Blurring helps localization slightly but hurts detection: defect errors are thin and sparse
+and get averaged away, while the dense reconstruction error along the bottle rim survives.
+
 <!-- Add heatmap examples to results/figures/ and embed them here -->
 
 ## Setup

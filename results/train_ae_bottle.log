@@ -1,0 +1,103 @@
+Training on bottle | device=mps
+train: 189 images | val: 20 images
+epoch   1/100  train 1.5896  val 0.8461  lr 1.00e-03  ✓ saved
+epoch   2/100  train 0.4261  val 1.3490  lr 1.00e-03
+epoch   3/100  train 0.1899  val 0.3141  lr 9.99e-04  ✓ saved
+epoch   4/100  train 0.1182  val 0.1488  lr 9.98e-04  ✓ saved
+epoch   5/100  train 0.0941  val 0.1067  lr 9.96e-04  ✓ saved
+epoch   6/100  train 0.0796  val 0.0922  lr 9.94e-04  ✓ saved
+epoch   7/100  train 0.0670  val 0.0795  lr 9.91e-04  ✓ saved
+epoch   8/100  train 0.0548  val 0.0709  lr 9.88e-04  ✓ saved
+epoch   9/100  train 0.0422  val 0.0566  lr 9.84e-04  ✓ saved
+epoch  10/100  train 0.0332  val 0.0346  lr 9.80e-04  ✓ saved
+epoch  11/100  train 0.0282  val 0.0297  lr 9.76e-04  ✓ saved
+epoch  12/100  train 0.0251  val 0.0261  lr 9.70e-04  ✓ saved
+epoch  13/100  train 0.0228  val 0.0245  lr 9.65e-04  ✓ saved
+epoch  14/100  train 0.0213  val 0.0225  lr 9.59e-04  ✓ saved
+epoch  15/100  train 0.0199  val 0.0216  lr 9.52e-04  ✓ saved
+epoch  16/100  train 0.0188  val 0.0202  lr 9.46e-04  ✓ saved
+epoch  17/100  train 0.0179  val 0.0200  lr 9.38e-04  ✓ saved
+epoch  18/100  train 0.0172  val 0.0190  lr 9.30e-04  ✓ saved
+epoch  19/100  train 0.0164  val 0.0174  lr 9.22e-04  ✓ saved
+epoch  20/100  train 0.0160  val 0.0185  lr 9.14e-04
+epoch  21/100  train 0.0155  val 0.0167  lr 9.05e-04  ✓ saved
+epoch  22/100  train 0.0150  val 0.0161  lr 8.95e-04  ✓ saved
+epoch  23/100  train 0.0145  val 0.0158  lr 8.85e-04  ✓ saved
+epoch  24/100  train 0.0142  val 0.0151  lr 8.75e-04  ✓ saved
+epoch  25/100  train 0.0138  val 0.0148  lr 8.64e-04  ✓ saved
+epoch  26/100  train 0.0135  val 0.0144  lr 8.54e-04  ✓ saved
+epoch  27/100  train 0.0133  val 0.0143  lr 8.42e-04  ✓ saved
+epoch  28/100  train 0.0131  val 0.0150  lr 8.31e-04
+epoch  29/100  train 0.0128  val 0.0143  lr 8.19e-04
+epoch  30/100  train 0.0125  val 0.0141  lr 8.06e-04  ✓ saved
+epoch  31/100  train 0.0123  val 0.0136  lr 7.94e-04  ✓ saved
+epoch  32/100  train 0.0120  val 0.0128  lr 7.81e-04  ✓ saved
+epoch  33/100  train 0.0117  val 0.0131  lr 7.68e-04
+epoch  34/100  train 0.0116  val 0.0125  lr 7.55e-04  ✓ saved
+epoch  35/100  train 0.0113  val 0.0124  lr 7.41e-04  ✓ saved
+epoch  36/100  train 0.0112  val 0.0119  lr 7.27e-04  ✓ saved
+epoch  37/100  train 0.0110  val 0.0120  lr 7.13e-04
+epoch  38/100  train 0.0109  val 0.0118  lr 6.99e-04  ✓ saved
+epoch  39/100  train 0.0107  val 0.0116  lr 6.84e-04  ✓ saved
+epoch  40/100  train 0.0106  val 0.0114  lr 6.69e-04  ✓ saved
+epoch  41/100  train 0.0104  val 0.0112  lr 6.55e-04  ✓ saved
+epoch  42/100  train 0.0103  val 0.0115  lr 6.39e-04
+epoch  43/100  train 0.0103  val 0.0109  lr 6.24e-04  ✓ saved
+epoch  44/100  train 0.0102  val 0.0112  lr 6.09e-04
+epoch  45/100  train 0.0101  val 0.0108  lr 5.94e-04  ✓ saved
+epoch  46/100  train 0.0098  val 0.0108  lr 5.78e-04  ✓ saved
+epoch  47/100  train 0.0098  val 0.0105  lr 5.63e-04  ✓ saved
+epoch  48/100  train 0.0097  val 0.0106  lr 5.47e-04
+epoch  49/100  train 0.0097  val 0.0105  lr 5.31e-04  ✓ saved
+epoch  50/100  train 0.0095  val 0.0104  lr 5.16e-04  ✓ saved
+epoch  51/100  train 0.0095  val 0.0103  lr 5.00e-04  ✓ saved
+epoch  52/100  train 0.0094  val 0.0102  lr 4.84e-04  ✓ saved
+epoch  53/100  train 0.0094  val 0.0101  lr 4.69e-04  ✓ saved
+epoch  54/100  train 0.0093  val 0.0100  lr 4.53e-04  ✓ saved
+epoch  55/100  train 0.0093  val 0.0100  lr 4.37e-04  ✓ saved
+epoch  56/100  train 0.0092  val 0.0099  lr 4.22e-04  ✓ saved
+epoch  57/100  train 0.0092  val 0.0098  lr 4.06e-04  ✓ saved
+epoch  58/100  train 0.0091  val 0.0098  lr 3.91e-04  ✓ saved
+epoch  59/100  train 0.0090  val 0.0097  lr 3.76e-04  ✓ saved
+epoch  60/100  train 0.0090  val 0.0097  lr 3.61e-04  ✓ saved
+epoch  61/100  train 0.0090  val 0.0097  lr 3.45e-04
+epoch  62/100  train 0.0090  val 0.0096  lr 3.31e-04  ✓ saved
+epoch  63/100  train 0.0089  val 0.0096  lr 3.16e-04  ✓ saved
+epoch  64/100  train 0.0089  val 0.0096  lr 3.01e-04
+epoch  65/100  train 0.0088  val 0.0096  lr 2.87e-04  ✓ saved
+epoch  66/100  train 0.0088  val 0.0096  lr 2.73e-04
+epoch  67/100  train 0.0088  val 0.0095  lr 2.59e-04  ✓ saved
+epoch  68/100  train 0.0087  val 0.0094  lr 2.45e-04  ✓ saved
+epoch  69/100  train 0.0087  val 0.0093  lr 2.32e-04  ✓ saved
+epoch  70/100  train 0.0087  val 0.0093  lr 2.19e-04  ✓ saved
+epoch  71/100  train 0.0087  val 0.0093  lr 2.06e-04
+epoch  72/100  train 0.0087  val 0.0093  lr 1.94e-04  ✓ saved
+epoch  73/100  train 0.0086  val 0.0093  lr 1.81e-04
+epoch  74/100  train 0.0086  val 0.0093  lr 1.69e-04  ✓ saved
+epoch  75/100  train 0.0086  val 0.0092  lr 1.58e-04  ✓ saved
+epoch  76/100  train 0.0086  val 0.0092  lr 1.46e-04  ✓ saved
+epoch  77/100  train 0.0085  val 0.0091  lr 1.36e-04  ✓ saved
+epoch  78/100  train 0.0085  val 0.0091  lr 1.25e-04  ✓ saved
+epoch  79/100  train 0.0085  val 0.0091  lr 1.15e-04
+epoch  80/100  train 0.0085  val 0.0091  lr 1.05e-04  ✓ saved
+epoch  81/100  train 0.0085  val 0.0091  lr 9.55e-05  ✓ saved
+epoch  82/100  train 0.0084  val 0.0091  lr 8.65e-05  ✓ saved
+epoch  83/100  train 0.0084  val 0.0091  lr 7.78e-05  ✓ saved
+epoch  84/100  train 0.0084  val 0.0091  lr 6.96e-05
+epoch  85/100  train 0.0084  val 0.0091  lr 6.18e-05  ✓ saved
+epoch  86/100  train 0.0084  val 0.0090  lr 5.45e-05  ✓ saved
+epoch  87/100  train 0.0084  val 0.0090  lr 4.76e-05  ✓ saved
+epoch  88/100  train 0.0084  val 0.0090  lr 4.11e-05  ✓ saved
+epoch  89/100  train 0.0084  val 0.0090  lr 3.51e-05  ✓ saved
+epoch  90/100  train 0.0084  val 0.0090  lr 2.96e-05
+epoch  91/100  train 0.0084  val 0.0090  lr 2.45e-05  ✓ saved
+epoch  92/100  train 0.0084  val 0.0090  lr 1.99e-05  ✓ saved
+epoch  93/100  train 0.0084  val 0.0090  lr 1.57e-05
+epoch  94/100  train 0.0084  val 0.0090  lr 1.20e-05  ✓ saved
+epoch  95/100  train 0.0084  val 0.0090  lr 8.86e-06  ✓ saved
+epoch  96/100  train 0.0084  val 0.0090  lr 6.16e-06
+epoch  97/100  train 0.0084  val 0.0090  lr 3.94e-06  ✓ saved
+epoch  98/100  train 0.0084  val 0.0090  lr 2.22e-06
+epoch  99/100  train 0.0084  val 0.0090  lr 9.87e-07  ✓ saved
+epoch 100/100  train 0.0084  val 0.0090  lr 2.47e-07  ✓ saved
+Best val loss 0.0090 -> checkpoints/ae_bottle.pt

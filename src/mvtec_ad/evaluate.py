@@ -32,13 +32,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--category", default="bottle")
     parser.add_argument("--sigma", type=float, default=0, help="Gaussian blur on maps, 0 = off")
+    parser.add_argument("--latent-channels", type=int, help="override bottleneck size")
+    parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")    
     args = parser.parse_args()
 
     device = get_device()
-    ckpt = torch.load(f"checkpoints/ae_{args.category}.pt", map_location=device)
+    ckpt = torch.load(f"checkpoints/{args.name}_{args.category}.pt", map_location=device)
     cfg = ckpt["config"]
 
-    model = ConvAutoencoder().to(device)
+    model = ConvAutoencoder(cfg.get("latent_channels", 128)).to(device)
     model.load_state_dict(ckpt["model_state"])
     model.eval()
 

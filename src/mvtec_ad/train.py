@@ -20,6 +20,8 @@ def main():
     parser.add_argument("--config", default="configs/autoencoder.yaml")
     parser.add_argument("--category", help="override the category in the config")
     parser.add_argument("--epochs", type=int, help="override the epochs in the config")
+    parser.add_argument("--latent-channels", type=int, help="override bottleneck size")
+    parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")    
     args = parser.parse_args()
 
     cfg = yaml.safe_load(open(args.config))
@@ -27,6 +29,8 @@ def main():
         cfg["category"] = args.category
     if args.epochs:
         cfg["epochs"] = args.epochs
+    if args.latent_channels:
+        cfg["latent_channels"] = args.latent_channels        
 
     set_seed(cfg["seed"])
     device = get_device()
@@ -42,12 +46,12 @@ def main():
     train_loader = DataLoader(train_ds, batch_size=cfg["batch_size"], shuffle=True, num_workers=2, drop_last=True, persistent_workers=True)
     val_loader = DataLoader(val_ds, batch_size=cfg["batch_size"], shuffle=False, num_workers=2, persistent_workers=True)
 
-    model = ConvAutoencoder().to(device)
+    model = ConvAutoencoder(cfg.get("latent_channels", 128)).to(device)
     loss_fn = nn.MSELoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg["epochs"])
 
-    ckpt = Path("checkpoints") / f"ae_{cfg['category']}.pt"
+    ckpt = Path("checkpoints") / f"{args.name}_{cfg['category']}.pt"
     ckpt.parent.mkdir(exist_ok=True)
     best_val = float("inf")
 

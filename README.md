@@ -10,7 +10,7 @@ producing both an image-level anomaly score and a pixel-level heatmap.
 
 | Method | Idea | Status |
 |---|---|---|
-| Convolutional autoencoder | Reconstruct good images; reconstruction error = anomaly map | ⏳ |
+| Convolutional autoencoder | Reconstruct good images; reconstruction error = anomaly map | ✅ bottle |
 | PatchCore | Memory bank of pretrained patch features; nearest-neighbour distance = anomaly score | ⏳ |
 
 ## Results
@@ -19,7 +19,7 @@ Image-level and pixel-level AUROC on the MVTec AD test set.
 
 | Category | AE image AUROC | AE pixel AUROC | PatchCore image AUROC | PatchCore pixel AUROC |
 |---|---|---|---|---|
-| bottle | – | – | – | – |
+| bottle | 0.894 | 0.725 | – | – |
 | ... | | | | |
 | **mean (15)** | – | – | – | – |
 
@@ -29,9 +29,18 @@ Image-level and pixel-level AUROC on the MVTec AD test set.
 |---|---|---|
 | AE, raw error map | 0.894 | 0.725 |
 | AE + Gaussian blur (σ=4) | 0.798 | 0.753 |
+| AE, smaller bottleneck (latent 32 instead of 128) | 0.844 | 0.735 |
 
-Blurring helps localization slightly but hurts detection: defect errors are thin and sparse
-and get averaged away, while the dense reconstruction error along the bottle rim survives.
+- **Blurring** helps localization slightly but hurts detection: defect errors are thin and sparse
+  and get averaged away, while the dense reconstruction error along the bottle rim survives.
+- **A smaller bottleneck** makes it harder to copy defects through, but also blurs normal details
+  (val loss 0.0102 vs 0.0090), creating more false alarms on good bottles. This is the core
+  trade-off of reconstruction-based methods: too much capacity reconstructs defects, too little
+  reconstructs normal parts poorly. Pixel error alone cannot separate the two.
+
+**Evaluation protocol.** MVTec AD has no validation split; 10% of the good training images are
+held out for checkpoint selection. The test set is only used for final evaluation, and the
+ablation settings above were not tuned on it.
 
 <!-- Add heatmap examples to results/figures/ and embed them here -->
 
@@ -51,8 +60,18 @@ Then download the dataset as described in [data/README.md](data/README.md).
 ## Usage
 
 ```bash
-python -m mvtec_ad.train --config configs/autoencoder.yaml
-python -m mvtec_ad.evaluate --config configs/patchcore.yaml
+# Autoencoder: train on good images of one category, then evaluate on its test set
+python -m mvtec_ad.train --category bottle
+python -m mvtec_ad.evaluate --category bottle
+
+# Ablations
+python -m mvtec_ad.evaluate --category bottle --sigma 4                     # Gaussian-smoothed maps
+python -m mvtec_ad.train --category bottle --latent-channels 32 --name ae_lat32
+python -m mvtec_ad.evaluate --category bottle --name ae_lat32
+
+# Figures
+python scripts/visualize_samples.py
+python scripts/visualize_ae.py
 ```
 
 ## Project structure

@@ -8,14 +8,16 @@ import argparse
 
 import numpy as np
 import torch
+import yaml
 from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader
 from torchvision.transforms.functional import gaussian_blur
 
-
 from mvtec_ad.datasets import MVTecDataset
 from mvtec_ad.models.autoencoder import ConvAutoencoder
 from mvtec_ad.utils import get_device
+from mvtec_ad.models.patchcore import PatchCore
+
 
 
 @torch.no_grad
@@ -32,27 +34,34 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--category", default="bottle")
     parser.add_argument("--sigma", type=float, default=0, help="Gaussian blur on maps, 0 = off")
-    parser.add_argument("--latent-channels", type=int, help="override bottleneck size")
-    parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")    
+    parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")   
+    parser.add_argument("--method", choices=["ae", "patchcore"], default="ae")     
     args = parser.parse_args()
 
     device = get_device()
-    ckpt = torch.load(f"checkpoints/{args.name}_{args.category}.pt", map_location=device)
-    cfg = ckpt["config"]
-
-    model = ConvAutoencoder(cfg.get("latent_channels", 128)).to(device)
-    model.load_state_dict(ckpt["model_state"])
-    model.eval()
+    if args.method == "patchcore":
+        cfg = yaml.safe_load(open("configs/patchcore.yaml"))
+        pc = PatchCore(device, sampling_ratio=cfg["coreset_ratio"])
+        train_ds = MVTecDataset(cfg["data_root"], args.category, "train", cfg["image_size"])
+        pc.fit(DataLoader(train_ds, batch_size=8, num_workers=2)) # build mem bank
+        get_maps = pc.predict
+    else:
+        ckpt = torch.load(f"checkpoints/{args.name}_{args.category}.pt", map_location=device)
+        cfg = ckpt["config"]
+        model = ConvAutoencoder(cfg.get("latent_channels", 128)).to(device)
+        model.load_state_dict(ckpt["model_state"])
+        model.eval()
+        get_maps = lambda imgs: ae_anomaly_maps(model, imgs.to(device)).cpu()
 
     test_ds = MVTecDataset(cfg["data_root"], args.category, "test", cfg["image_size"])
-    loader = DataLoader(test_ds, cfg["batch_size"], shuffle=False, num_workers=2)
+    loader = DataLoader(test_ds, batch_size=8, shuffle=False, num_workers=2)
 
     all_maps, all_masks, all_labels = [], [], []
     for images, labels, masks in loader:
-        maps = ae_anomaly_maps(model, images.to(device)).cpu()
+        maps = get_maps(images)
         all_maps.append(maps)
         all_masks.append(masks[:, 0])
-        all_labels.append(labels)
+        all_labels.append(labels)    
 
     maps = torch.cat(all_maps)
     if args.sigma > 0:
@@ -64,8 +73,7 @@ def main():
     image_auroc = roc_auc_score(labels.numpy(), scores.numpy())
     pixel_auroc = roc_auc_score(masks.flatten().int().numpy(), maps.flatten().numpy())
 
-    print(f"{args.category} (sigma={args.sigma}): image AUROC {image_auroc:.3f} | pixel AUROC {pixel_auroc:.3f}")
-
+    print(f"{args.category} [{args.method}]: image AUROC {image_auroc:.3f} | pixel AUROC {pixel_auroc:.3f}")
 
 if __name__ == "__main__":
     main()

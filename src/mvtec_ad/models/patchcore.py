@@ -4,13 +4,72 @@ Idea: pretrained CNN features of good-image patches go into a memory bank.
 A test patch's anomaly score is its distance to the nearest patch in the bank.
 Paper: Roth et al., "Towards Total Recall in Industrial Anomaly Detection", CVPR 2022.
 """
+import torch
+import torch.nn.functional as F
+from torchvision.models import Wide_ResNet50_2_Weights, wide_resnet50_2
+from torchvision.models.feature_extraction import create_feature_extractor
+from torchvision.transforms.functional import gaussian_blur
+
+
+class FeatureExtractor(torch.nn.Module):
+    """Image [B,3,256,256] -> patch features [B, 1536, 32, 32]"""
+
+    def __init__(self):
+        super().__init__()
+        backbone = wide_resnet50_2(weights=Wide_ResNet50_2_Weights.IMAGENET1K_V1)
+        self.body = create_feature_extractor(backbone, return_nodes={"layer2": "layer2", "layer3": "layer3"})
+        self.body.eval()
+        for p in self.body.parameters():
+            p.requires_grad = False
+
+    @torch.no_grad()
+    def forward(self, x):
+        feats = self.body(x)
+        f2, f3 = feats["layer2"], feats["layer3"] # [B,512,32,32], [B,1024,16,16]
+
+        f2 = F.avg_pool2d(f2, kernel_size=3, stride=1, padding=1)
+        f3 = F.avg_pool2d(f3, kernel_size=3, stride=1, padding=1)
+
+        f3 = F.interpolate(f3, size=f2.shape[-2:], mode="bilinear", align_corners=False)
+
+        return torch.cat([f2, f3], dim=1)
+
 
 
 class PatchCore:
-    def fit(self, train_loader):
-        # TODO(M3): extract mid-level features, build (and subsample) the memory bank
-        raise NotImplementedError
+    def __init__(self, device, sampling_ratio=0.1):
+        self.device = device
+        self.sampling_ratio = sampling_ratio
+        self.extractor = FeatureExtractor().to(device)
+        self.memory_bank = None
 
-    def predict(self, images):
-        # TODO(M3): nearest-neighbour distances -> anomaly map + image score
-        raise NotImplementedError
+    def _patch_vectors(self, images):
+        """[B,3,H,W] -> [B, 1024, 1536]: one row per patch"""
+        feats = self.extractor(images.to(self.device))
+        B, C, _, _ = feats.shape
+        return feats.permute(0, 2, 3, 1).reshape(B, -1, C)
+
+    def fit(self, loader):
+        bank = []
+        for images, _, _ in loader:
+            bank.append(self._patch_vectors(images).reshape(-1, 1536).cpu())
+        bank = torch.cat(bank)
+        n_keep = int(len(bank) * self.sampling_ratio)
+        idx = torch.randperm(len(bank))[:n_keep]
+
+        self.memory_bank = bank[idx].to(self.device)
+        print(f"memory bank: {len(bank)} patches -> kept {n_keep}")
+
+    @torch.no_grad()
+    def predict(self, images, image_size=256):
+        """[B,3,H,W] -> anomaly maps [B,H,W]"""
+        patches = self._patch_vectors(images) # [B,1024,1536]
+        maps = []
+        for p in patches:
+            dists = torch.cdist(p, self.memory_bank) # [1024, n_bank]: all pairwise distances
+            nn_dist = dists.amin(dim=1) # for each patch, the distance to its NEAREST bank entry -> [1024]
+            maps.append(nn_dist.reshape(32, 32))
+        maps = torch.stack(maps).unsqueeze(1) # [B,1,32,32]
+        maps = F.interpolate(maps, size=image_size, mode="bilinear", align_corners=False)
+        maps = gaussian_blur(maps, kernel_size=33, sigma=4)
+        return maps[:, 0].cpu() # [B,H,W]

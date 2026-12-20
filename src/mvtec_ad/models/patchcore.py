@@ -64,6 +64,19 @@ class PatchCore:
         self.memory_bank = bank[idx]
         print(f"memory bank ({self.method}): {len(bank)} patches -> kept {n_keep}")
 
+    def save(self, path):
+        torch.save({
+            "memory_bank": self.memory_bank.cpu(),
+            "method": self.method,
+            "sampling_ratio": self.sampling_ratio,
+        }, path)
+
+    def load(self, path):
+        state = torch.load(path, map_location="cpu")
+        self.memory_bank = state["memory_bank"].to(self.device)
+        self.method = state["method"]
+        print(f"loaded memory bank ({self.method}): {len(self.memory_bank)} patches from {path}")
+
     @torch.no_grad()
     def predict(self, images, image_size=256):
         """[B,3,H,W] -> anomaly maps [B,H,W]"""

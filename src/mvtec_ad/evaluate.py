@@ -12,6 +12,7 @@ import yaml
 from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader
 from torchvision.transforms.functional import gaussian_blur
+from pathlib import Path
 
 from mvtec_ad.datasets import MVTecDataset
 from mvtec_ad.models.autoencoder import ConvAutoencoder
@@ -37,6 +38,7 @@ def main():
     parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")   
     parser.add_argument("--method", choices=["ae", "patchcore"], default="ae") 
     parser.add_argument("--sampling", choices=["coreset", "random"], default="coreset")        
+    parser.add_argument("--refit", action="store_true", help="rebuild the memory bank even if saved")
     args = parser.parse_args()
 
     set_seed(42)
@@ -45,7 +47,13 @@ def main():
         cfg = yaml.safe_load(open("configs/patchcore.yaml"))
         pc = PatchCore(device, sampling_ratio=cfg["coreset_ratio"], method=args.sampling)
         train_ds = MVTecDataset(cfg["data_root"], args.category, "train", cfg["image_size"])
-        pc.fit(DataLoader(train_ds, batch_size=8, num_workers=2)) # build mem bank
+        bank_path = Path("checkpoints") / f"patchcore_{args.sampling}_{args.category}.pt"
+        if bank_path.exists() and not args.refit:
+            pc.load(bank_path) #FAST
+        else:
+            pc.fit(DataLoader(train_ds, batch_size=8, num_workers=2)) # build mem bank SLOW
+            bank_path.parent.mkdir(exist_ok=True)
+            pc.save(bank_path)
         get_maps = pc.predict
     else:
         ckpt = torch.load(f"checkpoints/{args.name}_{args.category}.pt", map_location=device)

@@ -6,6 +6,7 @@ Paper: Roth et al., "Towards Total Recall in Industrial Anomaly Detection", CVPR
 """
 import torch
 import torch.nn.functional as F
+from tqdm import tqdm
 from torchvision.models import Wide_ResNet50_2_Weights, wide_resnet50_2
 from torchvision.models.feature_extraction import create_feature_extractor
 from torchvision.transforms.functional import gaussian_blur
@@ -37,9 +38,10 @@ class FeatureExtractor(torch.nn.Module):
 
 
 class PatchCore:
-    def __init__(self, device, sampling_ratio=0.1):
+    def __init__(self, device, sampling_ratio=0.1, method="coreset"):
         self.device = device
         self.sampling_ratio = sampling_ratio
+        self.method = method
         self.extractor = FeatureExtractor().to(device)
         self.memory_bank = None
 
@@ -53,12 +55,14 @@ class PatchCore:
         bank = []
         for images, _, _ in loader:
             bank.append(self._patch_vectors(images).reshape(-1, 1536).cpu())
-        bank = torch.cat(bank)
+        bank = torch.cat(bank).to(self.device)
         n_keep = int(len(bank) * self.sampling_ratio)
-        idx = torch.randperm(len(bank))[:n_keep]
-
-        self.memory_bank = bank[idx].to(self.device)
-        print(f"memory bank: {len(bank)} patches -> kept {n_keep}")
+        if self.method == "coreset":
+            idx = greedy_coreset(bank, n_keep)
+        else:
+            idx = torch.randperm(len(bank))[:n_keep]
+        self.memory_bank = bank[idx]
+        print(f"memory bank ({self.method}): {len(bank)} patches -> kept {n_keep}")
 
     @torch.no_grad()
     def predict(self, images, image_size=256):
@@ -73,3 +77,21 @@ class PatchCore:
         maps = F.interpolate(maps, size=image_size, mode="bilinear", align_corners=False)
         maps = gaussian_blur(maps, kernel_size=33, sigma=4)
         return maps[:, 0].cpu() # [B,H,W]
+
+def greedy_coreset(bank, n_keep, proj_dim=128):
+    """bank [N,D] -> indices [n_keep] of patches chosen by k-center greedy."""  
+    N, D = bank.shape
+    proj = torch.randn(D, proj_dim, device=bank.device) / proj_dim ** 0.5
+    x = bank @ proj                                     # [N,128], cheaper distances
+
+    selected = [torch.randint(N, (1,)).item()]          # 1. start with a random patch
+    min_dist = torch.cdist(x, x[selected]).squeeze(1)   # 2. [N] distance to closest 
+
+    for _ in tqdm(range(n_keep - 1), desc="coreset", leave=False):
+        idx = min_dist.argmax().item()
+        selected.append(idx)
+        new_dist = torch.cdist(x, x[idx:idx + 1]).squeeze(1)
+        min_dist = torch.minimum(min_dist, new_dist)
+
+    return torch.tensor(selected)
+

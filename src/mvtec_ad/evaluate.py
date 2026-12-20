@@ -15,7 +15,7 @@ from torchvision.transforms.functional import gaussian_blur
 
 from mvtec_ad.datasets import MVTecDataset
 from mvtec_ad.models.autoencoder import ConvAutoencoder
-from mvtec_ad.utils import get_device
+from mvtec_ad.utils import get_device, set_seed
 from mvtec_ad.models.patchcore import PatchCore
 
 
@@ -35,13 +35,15 @@ def main():
     parser.add_argument("--category", default="bottle")
     parser.add_argument("--sigma", type=float, default=0, help="Gaussian blur on maps, 0 = off")
     parser.add_argument("--name", default="ae", help="run name, used for the checkpoint file")   
-    parser.add_argument("--method", choices=["ae", "patchcore"], default="ae")     
+    parser.add_argument("--method", choices=["ae", "patchcore"], default="ae") 
+    parser.add_argument("--sampling", choices=["coreset", "random"], default="coreset")        
     args = parser.parse_args()
 
+    set_seed(42)
     device = get_device()
     if args.method == "patchcore":
         cfg = yaml.safe_load(open("configs/patchcore.yaml"))
-        pc = PatchCore(device, sampling_ratio=cfg["coreset_ratio"])
+        pc = PatchCore(device, sampling_ratio=cfg["coreset_ratio"], method=args.sampling)
         train_ds = MVTecDataset(cfg["data_root"], args.category, "train", cfg["image_size"])
         pc.fit(DataLoader(train_ds, batch_size=8, num_workers=2)) # build mem bank
         get_maps = pc.predict

@@ -1,0 +1,103 @@
+Training on wood | device=cuda
+train: 223 images | val: 24 images
+epoch   1/100  train 0.2816  val 0.1886  lr 1.00e-03  * saved
+epoch   2/100  train 0.0832  val 0.0577  lr 1.00e-03  * saved
+epoch   3/100  train 0.0488  val 0.0482  lr 9.99e-04  * saved
+epoch   4/100  train 0.0410  val 0.0405  lr 9.98e-04  * saved
+epoch   5/100  train 0.0375  val 0.0365  lr 9.96e-04  * saved
+epoch   6/100  train 0.0345  val 0.0332  lr 9.94e-04  * saved
+epoch   7/100  train 0.0321  val 0.0317  lr 9.91e-04  * saved
+epoch   8/100  train 0.0308  val 0.0297  lr 9.88e-04  * saved
+epoch   9/100  train 0.0294  val 0.0282  lr 9.84e-04  * saved
+epoch  10/100  train 0.0274  val 0.0260  lr 9.80e-04  * saved
+epoch  11/100  train 0.0261  val 0.0246  lr 9.76e-04  * saved
+epoch  12/100  train 0.0253  val 0.0234  lr 9.70e-04  * saved
+epoch  13/100  train 0.0246  val 0.0235  lr 9.65e-04
+epoch  14/100  train 0.0225  val 0.0218  lr 9.59e-04  * saved
+epoch  15/100  train 0.0215  val 0.0202  lr 9.52e-04  * saved
+epoch  16/100  train 0.0210  val 0.0196  lr 9.46e-04  * saved
+epoch  17/100  train 0.0201  val 0.0188  lr 9.38e-04  * saved
+epoch  18/100  train 0.0190  val 0.0183  lr 9.30e-04  * saved
+epoch  19/100  train 0.0180  val 0.0174  lr 9.22e-04  * saved
+epoch  20/100  train 0.0171  val 0.0169  lr 9.14e-04  * saved
+epoch  21/100  train 0.0177  val 0.0168  lr 9.05e-04  * saved
+epoch  22/100  train 0.0162  val 0.0157  lr 8.95e-04  * saved
+epoch  23/100  train 0.0150  val 0.0145  lr 8.85e-04  * saved
+epoch  24/100  train 0.0145  val 0.0142  lr 8.75e-04  * saved
+epoch  25/100  train 0.0142  val 0.0139  lr 8.64e-04  * saved
+epoch  26/100  train 0.0137  val 0.0147  lr 8.54e-04
+epoch  27/100  train 0.0129  val 0.0136  lr 8.42e-04  * saved
+epoch  28/100  train 0.0132  val 0.0141  lr 8.31e-04
+epoch  29/100  train 0.0134  val 0.0123  lr 8.19e-04  * saved
+epoch  30/100  train 0.0126  val 0.0116  lr 8.06e-04  * saved
+epoch  31/100  train 0.0122  val 0.0116  lr 7.94e-04  * saved
+epoch  32/100  train 0.0129  val 0.0116  lr 7.81e-04  * saved
+epoch  33/100  train 0.0119  val 0.0125  lr 7.68e-04
+epoch  34/100  train 0.0109  val 0.0111  lr 7.55e-04  * saved
+epoch  35/100  train 0.0117  val 0.0115  lr 7.41e-04
+epoch  36/100  train 0.0109  val 0.0104  lr 7.27e-04  * saved
+epoch  37/100  train 0.0112  val 0.0102  lr 7.13e-04  * saved
+epoch  38/100  train 0.0102  val 0.0105  lr 6.99e-04
+epoch  39/100  train 0.0095  val 0.0097  lr 6.84e-04  * saved
+epoch  40/100  train 0.0101  val 0.0105  lr 6.69e-04
+epoch  41/100  train 0.0102  val 0.0097  lr 6.55e-04
+epoch  42/100  train 0.0104  val 0.0098  lr 6.39e-04
+epoch  43/100  train 0.0104  val 0.0094  lr 6.24e-04  * saved
+epoch  44/100  train 0.0093  val 0.0091  lr 6.09e-04  * saved
+epoch  45/100  train 0.0101  val 0.0100  lr 5.94e-04
+epoch  46/100  train 0.0090  val 0.0093  lr 5.78e-04
+epoch  47/100  train 0.0090  val 0.0094  lr 5.63e-04
+epoch  48/100  train 0.0092  val 0.0093  lr 5.47e-04
+epoch  49/100  train 0.0087  val 0.0094  lr 5.31e-04
+epoch  50/100  train 0.0097  val 0.0086  lr 5.16e-04  * saved
+epoch  51/100  train 0.0094  val 0.0085  lr 5.00e-04  * saved
+epoch  52/100  train 0.0086  val 0.0082  lr 4.84e-04  * saved
+epoch  53/100  train 0.0090  val 0.0084  lr 4.69e-04
+epoch  54/100  train 0.0087  val 0.0084  lr 4.53e-04
+epoch  55/100  train 0.0085  val 0.0081  lr 4.37e-04  * saved
+epoch  56/100  train 0.0090  val 0.0081  lr 4.22e-04
+epoch  57/100  train 0.0080  val 0.0080  lr 4.06e-04  * saved
+epoch  58/100  train 0.0081  val 0.0079  lr 3.91e-04  * saved
+epoch  59/100  train 0.0082  val 0.0079  lr 3.76e-04  * saved
+epoch  60/100  train 0.0085  val 0.0079  lr 3.61e-04
+epoch  61/100  train 0.0087  val 0.0078  lr 3.45e-04  * saved
+epoch  62/100  train 0.0080  val 0.0076  lr 3.31e-04  * saved
+epoch  63/100  train 0.0081  val 0.0076  lr 3.16e-04  * saved
+epoch  64/100  train 0.0080  val 0.0082  lr 3.01e-04
+epoch  65/100  train 0.0088  val 0.0076  lr 2.87e-04  * saved
+epoch  66/100  train 0.0081  val 0.0077  lr 2.73e-04
+epoch  67/100  train 0.0079  val 0.0076  lr 2.59e-04
+epoch  68/100  train 0.0080  val 0.0076  lr 2.45e-04  * saved
+epoch  69/100  train 0.0078  val 0.0083  lr 2.32e-04
+epoch  70/100  train 0.0081  val 0.0074  lr 2.19e-04  * saved
+epoch  71/100  train 0.0080  val 0.0073  lr 2.06e-04  * saved
+epoch  72/100  train 0.0079  val 0.0073  lr 1.94e-04  * saved
+epoch  73/100  train 0.0072  val 0.0071  lr 1.81e-04  * saved
+epoch  74/100  train 0.0072  val 0.0072  lr 1.69e-04
+epoch  75/100  train 0.0070  val 0.0071  lr 1.58e-04  * saved
+epoch  76/100  train 0.0076  val 0.0071  lr 1.46e-04  * saved
+epoch  77/100  train 0.0076  val 0.0072  lr 1.36e-04
+epoch  78/100  train 0.0071  val 0.0071  lr 1.25e-04
+epoch  79/100  train 0.0079  val 0.0072  lr 1.15e-04
+epoch  80/100  train 0.0074  val 0.0070  lr 1.05e-04  * saved
+epoch  81/100  train 0.0078  val 0.0070  lr 9.55e-05  * saved
+epoch  82/100  train 0.0070  val 0.0069  lr 8.65e-05  * saved
+epoch  83/100  train 0.0075  val 0.0069  lr 7.78e-05
+epoch  84/100  train 0.0069  val 0.0069  lr 6.96e-05  * saved
+epoch  85/100  train 0.0072  val 0.0069  lr 6.18e-05  * saved
+epoch  86/100  train 0.0073  val 0.0069  lr 5.45e-05
+epoch  87/100  train 0.0068  val 0.0069  lr 4.76e-05  * saved
+epoch  88/100  train 0.0073  val 0.0069  lr 4.11e-05
+epoch  89/100  train 0.0070  val 0.0069  lr 3.51e-05
+epoch  90/100  train 0.0066  val 0.0068  lr 2.96e-05  * saved
+epoch  91/100  train 0.0068  val 0.0068  lr 2.45e-05  * saved
+epoch  92/100  train 0.0073  val 0.0069  lr 1.99e-05
+epoch  93/100  train 0.0071  val 0.0068  lr 1.57e-05  * saved
+epoch  94/100  train 0.0067  val 0.0068  lr 1.20e-05  * saved
+epoch  95/100  train 0.0068  val 0.0068  lr 8.86e-06  * saved
+epoch  96/100  train 0.0070  val 0.0069  lr 6.16e-06
+epoch  97/100  train 0.0067  val 0.0068  lr 3.94e-06
+epoch  98/100  train 0.0067  val 0.0068  lr 2.22e-06
+epoch  99/100  train 0.0075  val 0.0068  lr 9.87e-07
+epoch 100/100  train 0.0068  val 0.0068  lr 2.47e-07
+Best val loss 0.0068 -> checkpoints\ae_wood.pt

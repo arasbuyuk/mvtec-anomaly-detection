@@ -21,7 +21,7 @@ def main():
                                stdout=log, check=True)
         ae_img, ae_pix = run_evaluation(cat, method="ae")
         pc_img, pc_pix = run_evaluation(cat, method="patchcore", sampling="coreset")
-        rows.append({"category": round(cat, 4), "ae_image": round(ae_img, 4), "ae_pixel": round(ae_pix, 4),
+        rows.append({"category": cat, "ae_image": round(ae_img, 4), "ae_pixel": round(ae_pix, 4),
                      "pc_image": round(pc_img, 4), "pc_pixel": round(pc_pix, 4)})
         print(f"{cat:12s} AE {ae_img:.3f}/{ae_pix:.3f} | PatchCore {pc_img:.3f}/{pc_pix:.3f}")
 

@@ -1,4 +1,4 @@
-"""Train the autoencoder baseline (Milestone 2).
+﻿"""Train the autoencoder baseline (Milestone 2).
 
 Usage: python -m mvtec_ad.train --config configs/autoencoder.yaml
 """
@@ -93,7 +93,7 @@ def main():
                 "best_val_loss": best_val,
                 "config": cfg,
             }, ckpt)
-            msg += "  ✓ saved"
+            msg += "  * saved"
         print(msg)
 
         scheduler.step()
